@@ -1,0 +1,67 @@
+{
+  "resource": "student-registrations",
+  "endpoints": {
+    "post_register_student": {
+      "method": "POST",
+      "path": "/api/v1/student-registrations",
+      "request_body": {
+        "username": "std69001",
+        "password": "SecretPassword123!",
+        "fullname": "ทัศณี ชูแก้ว",
+        "email": "std69001@example.ac.th",
+        "birthdate": "2007-03-31",
+        "gender": "หญิง",
+        "level": "ปวส.1",
+        "interest": ["Web Design", "Database"],
+        "address": "อำเภอเมืองสุราษฎร์ธานี จังหวัดสุราษฎร์ธานี"
+      },
+      "responses": {
+        "201_created": {
+          "status": "success",
+          "message": "ลงทะเบียนนักศึกษาสำเร็จ",
+          "data": {
+            "id": 101,
+            "username": "std69001",
+            "fullname": "ทัศณี ชูแก้ว",
+            "email": "std69001@example.ac.th",
+            "birthdate": "2007-03-31",
+            "gender": "หญิง",
+            "level": "ปวส.1",
+            "interest": ["Web Design", "Database"],
+            "address": "อำเภอเมืองสุราษฎร์ธานี จังหวัดสุราษฎร์ธานี"
+          }
+        },
+        "400_bad_request": {
+          "status": "error",
+          "message": "ข้อมูลไม่ครบถ้วนหรือไม่ถูกต้อง",
+          "data": null
+        }
+      }
+    },
+    "patch_update_student": {
+      "method": "PATCH",
+      "path": "/api/v1/student-registrations/:id",
+      "request_body": {
+        "email": "new.email@example.ac.th",
+        "address": "ตำบลมะขามเตี้ย อำเภอเมืองสุราษฎร์ธานี จังหวัดสุราษฎร์ธานี"
+      },
+      "responses": {
+        "200_ok": {
+          "status": "success",
+          "message": "แก้ไขข้อมูลนักศึกษาสำเร็จ",
+          "data": {
+            "id": 101,
+            "username": "std69001",
+            "fullname": "ทัศณี ชูแก้ว",
+            "email": "new.email@example.ac.th",
+            "birthdate": "2007-03-31",
+            "gender": "หญิง",
+            "level": "ปวส.1",
+            "interest": ["Web Design", "Database"],
+            "address": "ตำบลมะขามเตี้ย อำเภอเมืองสุราษฎร์ธานี จังหวัดสุราษฎร์ธานี"
+          }
+        }
+      }
+    }
+  }
+}
